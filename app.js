@@ -96,7 +96,78 @@ function addMessage(role,text){
   row.innerHTML=`<div class="avatar">${role==="user"?"A":"S"}</div><div class="bubble">${role==="assistant"?"<strong>SARAN AI</strong>":""}<p>${escapeHTML(text).replace(/\n/g,"<br>")}</p></div>`;
   $("#chatLog").appendChild(row);row.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-function sendMessage(text){
+
+const WORKER_URL = "https://saran-ai-api.aliafsaran2026.workers.dev/";
+
+async function sendMessage(text) {
+  const value = (text || $("#prompt").value).trim();
+  if (!value) return;
+
+  $("#welcome").style.display = "none";
+
+  addMessage("user", value);
+
+  messages.push({
+    role: "user",
+    text: value,
+    at: Date.now()
+  });
+
+  store.set("messages", messages);
+  $("#prompt").value = "";
+
+  $("#sendBtn").disabled = true;
+  toast("SARAN AI در حال فکر کردن است...");
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: messages.slice(-16).map(m => ({
+          role: m.role,
+          content: m.text
+        })),
+        memories: memories.map(m => m.text)
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "خطا در اتصال");
+    }
+
+    if (!data.reply) {
+      throw new Error("پاسخی دریافت نشد");
+    }
+
+    addMessage("assistant", data.reply);
+
+    messages.push({
+      role: "assistant",
+      text: data.reply,
+      at: Date.now()
+    });
+
+    store.set("messages", messages);
+    toast("پاسخ دریافت شد");
+
+  } catch (error) {
+    addMessage(
+      "assistant",
+      "متأسفانه در اتصال مشکلی پیش آمد. لطفاً دوباره تلاش کن."
+    );
+    toast("خطا در اتصال به هوش مصنوعی");
+    console.error(error);
+
+  } finally {
+    $("#sendBtn").disabled = false;
+  }
+}
+{
   const value=(text||$("#prompt").value).trim();if(!value)return;
   $("#welcome").style.display="none";addMessage("user",value);messages.push({role:"user",text:value,at:Date.now()});store.set("messages",messages);
   $("#prompt").value="";
