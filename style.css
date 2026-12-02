@@ -149,7 +149,20 @@
   margin: 0 8px 25px;
   min-width: 0;
 }
+.brand-mark {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  position: relative;
+  z-index: 2;
+}
 
+.brand > div:not(.profile-card) {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+}
 .brand-mark {
   grid-column: 1;
   grid-row: 1;
