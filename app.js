@@ -11,39 +11,68 @@ let currentLang = store.get("language","fa");
 let toastTimer;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2500)}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
 let currentView = "chat";
 
-function setView(name, options = {}) {
-  const view = $("#" + name + "View");
-  if (!view) return;
+const pageTitles = {
+  chat: "دستیار هوشمند",
+  tasks: "وظایف روزانه",
+  memory: "حافظه شخصی",
+  settings: "تنظیمات"
+};
 
-  if (options.history !== false && name !== currentView) {
-    history.pushState({ saranView: name }, "");
+function setView(name, options = {}) {
+  const view = document.getElementById(name + "View");
+
+  if (!view) {
+    console.error("Page not found:", name);
+    return;
   }
 
-  $$(".view").forEach(v => v.classList.remove("active"));
-  view.classList.add("active");
+  if (name === currentView) return;
 
-  $$(".nav-item[data-view]").forEach(b => {
-    b.classList.toggle("active", b.dataset.view === name);
+  if (options.history !== false) {
+    history.pushState({ saranView: name }, "", "#" + name);
+  }
+
+  document.querySelectorAll(".view").forEach(v => {
+    v.classList.remove("active");
   });
 
-  const titles = {
-    chat: "دستیار هوشمند",
-    tasks: "وظایف روزانه",
-    memory: "حافظه شخصی",
-    settings: "تنظیمات"
-  };
+  view.classList.add("active");
 
-  $("#pageTitle").textContent = titles[name] || "SARAN AI";
-  $("#sidebar").classList.remove("open");
+  document.querySelectorAll(".nav-item[data-view]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === name);
+  });
+
+  document.getElementById("pageTitle").textContent =
+    pageTitles[name] || "SARAN AI";
+
+  document.getElementById("sidebar").classList.remove("open");
 
   currentView = name;
 }
 
-history.replaceState({ saranView: "chat" }, "");
+// بازگشت به صفحه اصلی با کلیک روی لوگو
+document.querySelector(".brand").addEventListener("click", () => {
+  setView("chat");
+});
+
+// مدیریت دکمه برگشت موبایل
+history.replaceState({ saranView: "chat" }, "", location.pathname);
 
 window.addEventListener("popstate", event => {
+  const previous = event.state?.saranView || "chat";
+  setView(previous, { history: false });
+});
+
+// منوی اصلی
+document.querySelectorAll(".nav-item[data-view]").forEach(button => {
+  button.addEventListener("click", () => {
+    setView(button.dataset.view);
+  });
+});
+("popstate", event => {
   const previous = event.state?.saranView || "chat";
   setView(previous, { history: false });
 });
