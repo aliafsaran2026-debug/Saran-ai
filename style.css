@@ -199,7 +199,26 @@
   border-radius: 16px;
   background: linear-gradient(135deg, #171521, #0d0e14);
 }
+.brand {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    column-gap: 16px !important;
+}
 
+.brand-mark {
+    position: static !important;
+    flex: 0 0 43px !important;
+    margin: 0 !important;
+}
+
+.brand > div:not(.profile-card) {
+    display: block !important;
+    flex: 1 1 0 !important;
+    min-width: 130px !important;
+    margin: 0 !important;
+}
 .profile-card img {
   width: 58px !important;
   height: 58px !important;
