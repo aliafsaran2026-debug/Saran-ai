@@ -11,15 +11,48 @@ let currentLang = store.get("language","fa");
 let toastTimer;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2500)}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function setView(name){
-  $$(".view").forEach(v=>v.classList.remove("active"));
-  $("#"+name+"View").classList.add("active");
-  $$(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
-  const titles={chat:"دستیار هوشمند",tasks:"وظایف روزانه",memory:"حافظه شخصی",settings:"تنظیمات"};
-  $("#pageTitle").textContent=titles[name]||"SARAN AI";
+let currentView = "chat";
+
+function setView(name, options = {}) {
+  const view = $("#" + name + "View");
+  if (!view) return;
+
+  if (options.history !== false && name !== currentView) {
+    history.pushState({ saranView: name }, "");
+  }
+
+  $$(".view").forEach(v => v.classList.remove("active"));
+  view.classList.add("active");
+
+  $$(".nav-item[data-view]").forEach(b => {
+    b.classList.toggle("active", b.dataset.view === name);
+  });
+
+  const titles = {
+    chat: "دستیار هوشمند",
+    tasks: "وظایف روزانه",
+    memory: "حافظه شخصی",
+    settings: "تنظیمات"
+  };
+
+  $("#pageTitle").textContent = titles[name] || "SARAN AI";
   $("#sidebar").classList.remove("open");
+
+  currentView = name;
 }
-$$(".nav-item[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+
+history.replaceState({ saranView: "chat" }, "");
+
+window.addEventListener("popstate", event => {
+  const previous = event.state?.saranView || "chat";
+  setView(previous, { history: false });
+});
+
+$$(".nav-item[data-view]").forEach(button => {
+  button.addEventListener("click", () => {
+    setView(button.dataset.view);
+  });
+});
 $("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 $("#newChat").addEventListener("click",()=>{messages=[];store.set("messages",messages);$("#chatLog").innerHTML="";$("#welcome").style.display="block";addMessage("assistant","گفت‌وگوی جدید آغاز شد. چه موضوعی را بررسی کنیم؟");setView("chat")});
 
