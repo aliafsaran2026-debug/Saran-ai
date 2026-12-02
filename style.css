@@ -73,25 +73,69 @@
 }
 /* FIX SARAN PROFILE IMAGE */
 
+/* SARAN AI PROFILE - RESTORED */
+
+.brand {
+  display: grid;
+  grid-template-columns: 43px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin: 0 8px 25px;
+  min-width: 0;
+}
+
+.brand-mark {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.brand > div:not(.profile-card) {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
 .profile-card {
+  grid-column: 1 / -1;
   display: flex !important;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   width: 100%;
-  max-width: 280px;
-  box-sizing: border-box;
-  overflow: hidden;
-  padding: 12px;
-  margin: 15px 0;
+  max-width: none !important;
+  min-width: 0;
+  padding: 13px 10px;
+  margin: 12px 0 15px;
+  overflow: visible !important;
+  border: 1px solid #292438;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #171521, #0d0e14);
 }
 
 .profile-card img {
-  display: block !important;
+  display: block;
   width: 58px !important;
   height: 58px !important;
   min-width: 58px !important;
   max-width: 58px !important;
-  object-fit: cover !important;
-  border-radius: 50% !important;
   flex-shrink: 0;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 50%;
+  border: 2px solid #a78bfa;
+  box-shadow: 0 0 18px #9875ff66;
+}
+
+.profile-card strong {
+  display: block;
+  color: #eee8ff;
+  font: 700 13px Inter, sans-serif;
+  letter-spacing: 1.5px;
+  white-space: normal;
+}
+
+.profile-card small {
+  display: block;
+  color: #9298a8;
+  font-size: 10px;
+  margin-top: 6px;
 }
