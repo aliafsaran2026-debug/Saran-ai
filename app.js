@@ -29,7 +29,35 @@ function setView(name, options = {}) {
     return;
   }
 
-  if (name === currentView) return;
+  function setView(name, options = {}) {
+  const view = document.getElementById(name + "View");
+
+  if (!view) {
+    console.error("Page not found:", name);
+    return;
+  }
+
+  if (options.history !== false && name !== currentView) {
+    history.pushState({ saranView: name }, "", "#" + name);
+  }
+
+  document.querySelectorAll(".view").forEach(v => {
+    v.classList.remove("active");
+  });
+
+  view.classList.add("active");
+
+  document.querySelectorAll(".nav-item[data-view]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === name);
+  });
+
+  document.getElementById("pageTitle").textContent =
+    pageTitles[name] || "SARAN AI";
+
+  document.getElementById("sidebar").classList.remove("open");
+
+  currentView = name;
+  }
 
   if (options.history !== false) {
     history.pushState({ saranView: name }, "", "#" + name);
