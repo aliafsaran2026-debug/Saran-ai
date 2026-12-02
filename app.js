@@ -99,7 +99,25 @@ function addMessage(role,text){
 
 const WORKER_URL = "https://saran-ai-api.aliafsaran2026.workers.dev/";
 
-async function sendMessage(text)
+
+async function sendMessage(text) {
+  const value = (text || $("#prompt").value).trim();
+  if (!value) return;
+
+  $("#welcome").style.display = "none";
+  addMessage("user", value);
+
+  messages.push({
+    role: "user",
+    text: value,
+    at: Date.now()
+  });
+
+  store.set("messages", messages);
+  $("#prompt").value = "";
+  $("#sendBtn").disabled = true;
+
+  toast("SARAN AI در حال فکر کردن است...");
 
   try {
     const response = await fetch(WORKER_URL, {
@@ -138,27 +156,35 @@ async function sendMessage(text)
     toast("پاسخ دریافت شد");
 
   } catch (error) {
+    console.error(error);
     addMessage(
       "assistant",
-      "متأسفانه در اتصال مشکلی پیش آمد. لطفاً دوباره تلاش کن."
+      "مشکلی در اتصال رخ داد. لطفاً دوباره تلاش کن."
     );
-    toast("خطا در اتصال به هوش مصنوعی");
-    console.error(error);
+    toast("خطا در اتصال");
 
   } finally {
     $("#sendBtn").disabled = false;
   }
 }
-{
-  const value=(text||$("#prompt").value).trim();if(!value)return;
-  $("#welcome").style.display="none";addMessage("user",value);messages.push({role:"user",text:value,at:Date.now()});store.set("messages",messages);
-  $("#prompt").value="";
-  addMessage("assistant","این نسخه هنوز به موتور هوش مصنوعی متصل نشده است. پیام شما در این دستگاه ذخیره شد. در مرحله دوم اتصال امن مدل هوش مصنوعی را انجام می‌دهیم.");
-  toast("پیام در این دستگاه ثبت شد");
-}
-$("#sendBtn").addEventListener("click",()=>sendMessage());
-$("#prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
-$$(".quick-card").forEach(b=>b.addEventListener("click",()=>{setView("chat");$("#prompt").value=b.dataset.prompt;$("#prompt").focus()}));
+
+$("#sendBtn").addEventListener("click", () => sendMessage());
+
+$("#prompt").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+$$(".quick-card").forEach(b => {
+  b.addEventListener("click", () => {
+    setView("chat");
+    $("#prompt").value = b.dataset.prompt;
+    $("#prompt").focus();
+  });
+});
+
 
 function renderTasks(){
   $("#taskList").innerHTML="";
