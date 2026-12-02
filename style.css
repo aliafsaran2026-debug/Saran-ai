@@ -272,3 +272,39 @@
     box-sizing: border-box !important;
     margin-top: 15px !important;
 }
+/* FINAL SARAN LOGO ALIGNMENT FIX */
+
+.brand {
+    display: grid !important;
+    grid-template-columns: 43px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    column-gap: 16px !important;
+    row-gap: 12px !important;
+}
+
+/* S LOGO */
+.brand > .brand-mark {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    position: static !important;
+    width: 43px !important;
+    height: 43px !important;
+    margin: 0 !important;
+}
+
+/* SARAN AI TEXT */
+.brand > div:nth-child(2) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: block !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    position: static !important;
+}
+
+/* PROFILE BELOW */
+.brand > .profile-card {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+}
