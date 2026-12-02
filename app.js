@@ -99,25 +99,7 @@ function addMessage(role,text){
 
 const WORKER_URL = "https://saran-ai-api.aliafsaran2026.workers.dev/";
 
-async function sendMessage(text) {
-  const value = (text || $("#prompt").value).trim();
-  if (!value) return;
-
-  $("#welcome").style.display = "none";
-
-  addMessage("user", value);
-
-  messages.push({
-    role: "user",
-    text: value,
-    at: Date.now()
-  });
-
-  store.set("messages", messages);
-  $("#prompt").value = "";
-
-  $("#sendBtn").disabled = true;
-  toast("SARAN AI در حال فکر کردن است...");
+async function sendMessage(text)
 
   try {
     const response = await fetch(WORKER_URL, {
