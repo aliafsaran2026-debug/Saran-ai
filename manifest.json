@@ -1,0 +1,19 @@
+{
+  "name": "SARAN AI Personal Assistant",
+  "short_name": "SARAN AI",
+  "description": "Personal Intelligence Assistant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090a0f",
+  "theme_color": "#090a0f",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

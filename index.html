@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="SARAN AI — Personal Intelligence Assistant">
+  <title>SARAN AI</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><strong>SARAN AI</strong><small>PERSONAL INTELLIGENCE</small></div>
+      </div>
+      <button class="new-chat" id="newChat">＋ گفت‌وگوی جدید</button>
+      <div class="side-label">فضای کاری</div>
+      <button class="nav-item active" data-view="chat">◉ <span>دستیار هوشمند</span></button>
+      <button class="nav-item" data-view="tasks">▤ <span>وظایف روزانه</span></button>
+      <button class="nav-item" data-view="memory">◇ <span>حافظه شخصی</span></button>
+      <div class="sidebar-bottom">
+        <div class="status"><i></i><span>نسخه اولیه · محلی</span></div>
+        <button class="nav-item" data-view="settings">⚙ <span>تنظیمات</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="منو">☰</button>
+        <div class="top-title"><span class="eyebrow">YOUR PRIVATE WORKSPACE</span><strong id="pageTitle">دستیار هوشمند</strong></div>
+        <select id="language" class="language" aria-label="زبان">
+          <option value="fa">دری / فارسی</option>
+          <option value="en">English</option>
+        </select>
+      </header>
+
+      <section class="view active" id="chatView">
+        <div class="welcome" id="welcome">
+          <div class="orb-wrap"><div class="orb"><span></span></div></div>
+          <div class="eyebrow">SARAN INTELLIGENCE</div>
+          <h1>چطور می‌توانم<br><em>کمکتان کنم؟</em></h1>
+          <p>یک فضای حرفه‌ای برای فکر کردن، برنامه‌ریزی و پیشرفت.</p>
+          <div class="quick-grid">
+            <button class="quick-card" data-prompt="برای امروز یک برنامه منظم و واقع‌بینانه بساز."><b>▦</b><strong>برنامه‌ریزی روزانه</strong><small>ساخت برنامه و اولویت‌بندی</small></button>
+            <button class="quick-card" data-prompt="کمکم کن یک موضوع را مرحله‌به‌مرحله تحلیل کنم."><b>⌘</b><strong>تحلیل و حل مسئله</strong><small>بررسی منطقی ایده‌ها</small></button>
+            <button class="quick-card" data-prompt="برای تحقیق اینترنتی این موضوع را آماده کن: "><b>⌕</b><strong>تحقیق و جست‌وجو</strong><small>آماده‌سازی درخواست تحقیق</small></button>
+            <button class="quick-card" data-prompt="این هدف را به چند وظیفه کوچک تبدیل کن: "><b>◇</b><strong>مدیریت اهداف</strong><small>تبدیل هدف به اقدام</small></button>
+          </div>
+        </div>
+
+        <div class="chat-log" id="chatLog" aria-live="polite">
+          <div class="message assistant">
+            <div class="avatar">S</div>
+            <div class="bubble"><strong>SARAN AI</strong><p>سلام. من دستیار شخصی شما هستم. در این نسخه اولیه می‌توانید وظایف و حافظه محلی را مدیریت کنید. برای پاسخ‌های هوشمند، در مرحله بعد موتور هوش مصنوعی را متصل می‌کنیم.</p></div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="composer">
+            <textarea id="prompt" rows="1" placeholder="پیام خود را بنویسید..." aria-label="پیام"></textarea>
+            <button class="icon-btn voice-btn" id="voiceBtn" title="گفتار به متن">♩</button>
+            <button class="send-btn" id="sendBtn" aria-label="ارسال">↑</button>
+          </div>
+          <div class="composer-note">SARAN AI ممکن است اشتباه کند. اطلاعات حساس را وارد نکنید.</div>
+        </div>
+      </section>
+
+      <section class="view" id="tasksView">
+        <div class="section-head"><div><div class="eyebrow">PERSONAL PRODUCTIVITY</div><h1>وظایف روزانه</h1><p>کارهای مهم را ثبت و پیشرفت خود را دنبال کنید.</p></div></div>
+        <form class="task-form" id="taskForm"><input id="taskInput" maxlength="120" placeholder="وظیفه جدید..." required><button class="primary-btn">افزودن وظیفه</button></form>
+        <div class="task-progress"><div><strong id="taskCount">۰ / ۰</strong><span>وظایف تکمیل‌شده</span></div><div class="progress-track"><div id="progressFill"></div></div></div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section class="view" id="memoryView">
+        <div class="section-head"><div><div class="eyebrow">PRIVATE KNOWLEDGE</div><h1>حافظه شخصی</h1><p>هیچ اطلاعاتی بدون تأیید شما ذخیره نمی‌شود.</p></div></div>
+        <div class="privacy-card"><div class="privacy-icon">◇</div><div><strong>کنترل حافظه در اختیار شماست</strong><p>اطلاعات فقط روی همین مرورگر ذخیره می‌شود. برای همگام‌سازی بین دستگاه‌ها در آینده به راهکار جداگانه نیاز داریم.</p></div></div>
+        <form id="memoryForm" class="memory-form"><label for="memoryInput">اطلاعاتی که می‌خواهید ذخیره شود</label><textarea id="memoryInput" rows="3" maxlength="500" placeholder="مثلاً: ترجیح می‌دهم پاسخ‌ها به زبان دری باشند."></textarea><label class="consent"><input type="checkbox" id="memoryConsent"> تأیید می‌کنم این مورد در حافظه محلی ذخیره شود.</label><button class="primary-btn">ذخیره با اجازه من</button></form>
+        <div class="list-heading">اطلاعات ذخیره‌شده</div><div id="memoryList" class="memory-list"></div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="section-head"><div><div class="eyebrow">PREFERENCES</div><h1>تنظیمات</h1><p>شخصی‌سازی محیط دستیار.</p></div></div>
+        <div class="setting-row"><div><strong>زبان رابط</strong><small>دری / فارسی یا انگلیسی</small></div><select id="languageSetting" class="language"><option value="fa">دری / فارسی</option><option value="en">English</option></select></div>
+        <div class="setting-row"><div><strong>شخصیت دستیار</strong><small>رسمی و حرفه‌ای</small></div><span class="pill">Professional</span></div>
+        <div class="setting-row"><div><strong>ذخیره‌سازی</strong><small>اطلاعات محلی در این دستگاه</small></div><span class="pill">Local</span></div>
+        <button class="danger-btn" id="clearData">پاک‌کردن تمام داده‌های محلی</button>
+        <p class="small-note">این کار مکالمات، وظایف و حافظه ذخیره‌شده در این مرورگر را حذف می‌کند و قابل بازگشت نیست.</p>
+      </section>
+      <footer>© 2026 SARAN AI <span>BUILT FOR FOCUS & CLARITY</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
