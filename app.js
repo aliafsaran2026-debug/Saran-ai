@@ -21,6 +21,8 @@ const pageTitles = {
   settings: "تنظیمات"
 };
 
+
+
 function setView(name, options = {}) {
   const view = document.getElementById(name + "View");
 
@@ -29,34 +31,9 @@ function setView(name, options = {}) {
     return;
   }
 
-  function setView(name, options = {}) {
-  const view = document.getElementById(name + "View");
-
-  if (!view) {
-    console.error("Page not found:", name);
+  if (name === currentView) {
+    document.getElementById("sidebar").classList.remove("open");
     return;
-  }
-
-  if (options.history !== false && name !== currentView) {
-    history.pushState({ saranView: name }, "", "#" + name);
-  }
-
-  document.querySelectorAll(".view").forEach(v => {
-    v.classList.remove("active");
-  });
-
-  view.classList.add("active");
-
-  document.querySelectorAll(".nav-item[data-view]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.view === name);
-  });
-
-  document.getElementById("pageTitle").textContent =
-    pageTitles[name] || "SARAN AI";
-
-  document.getElementById("sidebar").classList.remove("open");
-
-  currentView = name;
   }
 
   if (options.history !== false) {
@@ -80,6 +57,7 @@ function setView(name, options = {}) {
 
   currentView = name;
 }
+
 
 // بازگشت به صفحه اصلی با کلیک روی لوگو
 document.querySelector(".brand").addEventListener("click", () => {
